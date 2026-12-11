@@ -13,7 +13,6 @@ npm install     # Install dependencies
 npm start       # Dev server on http://localhost:3000
 npm run build   # Build production bundle to build/
 npm run preview # Preview production build
-npm run deploy  # Build and push build/ to gh-pages branch
 ```
 
 ## Architecture
@@ -32,5 +31,4 @@ npm run deploy  # Build and push build/ to gh-pages branch
 
 ## Deployment
 
-- **Manual deploy:** `npm run deploy` builds to `build/` and pushes to `gh-pages`.
-- **GitHub Actions:** `.github/workflows/deploy.yml` builds and deploys `master` on push when GitHub Pages is configured to use GitHub Actions as its source.
+- **GitHub Actions:** `.github/workflows/deploy.yml` automatically builds and deploys `master` to GitHub Pages on push.

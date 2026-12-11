@@ -20,7 +20,7 @@ Visit: [hbatta.github.io](https://hbatta.github.io)
 - **React 18.3.1** & **React Router DOM 5.3.4** (`HashRouter` for GitHub Pages)
 - **Vite 7.1.12** for development and production builds
 - **react-markdown 10.1.0** + **remark-gfm 4.0.1** for blog rendering
-- **GitHub Actions** (`.github/workflows/deploy.yml`) and **gh-pages** for deployment
+- **GitHub Actions** (`.github/workflows/deploy.yml`) for automatic builds and deployment on push to `master`
 
 ## Development
 
@@ -29,7 +29,6 @@ npm install
 npm start       # Dev server on http://localhost:3000
 npm run build   # Build production bundle to build/
 npm run preview # Preview production build
-npm run deploy  # Build and push build/ to gh-pages branch
 ```
 
 ## Project Structure
