@@ -1,6 +1,7 @@
-.resume-page {
+.container.resume-page {
   margin-top: 40px;
   margin-bottom: 40px;
+  max-width: 882px;
 }
 
 .resume-container {
@@ -31,6 +32,7 @@
 .resume-contact {
   margin: 5px 0 0 0;
   font-size: 11pt;
+  text-align: center;
 }
 
 .resume-contact a {
@@ -171,9 +173,10 @@
 
 /* Print styles */
 @media print {
-  .resume-page {
+  .container.resume-page {
   margin-top: 40px;
   margin-bottom: 40px;
+  max-width: 882px;
 }
 
 .resume-container {
