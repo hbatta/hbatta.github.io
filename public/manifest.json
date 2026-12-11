@@ -1,6 +1,7 @@
 {
-  "short_name": "HNB",
-  "name": "Hari Narayana Batta - Portfolio",
+  "short_name": "HNB Portfolio",
+  "name": "Hari Narayana Batta - Software Engineer Portfolio",
+  "description": "Portfolio of Hari Narayana Batta, Software Development Engineer II at AWS. Showcasing experience in distributed systems, cloud architecture, and full-stack development.",
   "icons": [
     {
       "src": "favicon.ico",
