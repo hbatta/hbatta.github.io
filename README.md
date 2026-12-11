@@ -1,182 +1,63 @@
 # Personal Portfolio Website
 
-Modern, responsive portfolio website built with React and Vite, featuring a single-page scroll design, markdown-based blog system, and smooth animations.
+Modern, responsive portfolio website built with React and Vite, featuring a single-page scroll design, printable resume route, markdown-based blog system, and SEO/PWA metadata.
 
-## 🚀 Live Site
+## Live Site
 
 Visit: [hbatta.github.io](https://hbatta.github.io)
 
-## ✨ Features
+## Features
 
-### Design & UX
-- **Single-Page Scroll Layout** - Smooth scrolling through Home, Experience, and Education sections
-- **Floating Navigation** - Minimalist scroll dots for section navigation
-- **Dark Mode Theme** - Eye-friendly dark color scheme throughout
-- **Smooth Animations** - Fade-in effects, floating elements, and scroll progress bar
-- **Mobile Responsive** - Fully optimized for all screen sizes
-- **Accessibility** - Respects `prefers-reduced-motion` for users with motion sensitivity
+- **Single-Page Scroll Layout** - Smooth scrolling through Home, Experience, and Education sections with floating scroll dots and top scroll progress bar
+- **Printable Resume Route** - Dedicated `/#/resume` page sharing data with the homepage and formatted for print-to-PDF
+- **Markdown Blog System** - Markdown posts in `src/posts/` parsed with a lightweight zero-dependency frontmatter parser and rendered with `react-markdown` + `remark-gfm`
+- **Code Splitting** - Lazy-loaded `/blog`, `/blog/:slug`, and `/resume` routes via `React.lazy` and `Suspense`
+- **Dark Mode & Accessibility** - Custom dark CSS theme (`#1a1a1a`), semantic headings, `:focus-visible` outlines, and `prefers-reduced-motion` support
+- **SEO & PWA Metadata** - Open Graph, Twitter Card, JSON-LD `Person` schema, `robots.txt`, `sitemap.xml`, and `manifest.json`
 
-### Content
-- **Profile Section** - Centered hero with photo, tagline, and social links
-- **Experience Cards** - Animated cards showcasing work history with hover effects
-- **Education Timeline** - Academic background with clean card layout
-- **Blog System** - Markdown-based blog with frontmatter support
-- **Resume Download** - Direct PDF download link
+## Technology Stack
 
-### Technical
-- **Vite Build System** - Lightning-fast HMR and optimized builds
-- **React 18** - Modern React with hooks and functional components
-- **React Router v5** - Hash-based routing for GitHub Pages compatibility
-- **Markdown Processing** - gray-matter + react-markdown + remark-gfm
-- **Bootstrap 5** - Responsive grid and utility classes
+- **React 18.3.1** & **React Router DOM 5.3.4** (`HashRouter` for GitHub Pages)
+- **Vite 7.1.12** for development and production builds
+- **react-markdown 10.1.0** + **remark-gfm 4.0.1** for blog rendering
+- **GitHub Actions** (`.github/workflows/deploy.yml`) and **gh-pages** for deployment
 
-## 🛠️ Technology Stack
-
-### Core
-- **React 18.3.1** - UI library
-- **Vite 7.1.12** - Build tool and dev server
-- **React Router DOM 5.3.4** - Client-side routing (HashRouter)
-
-### Styling
-- **Bootstrap 5.3.3** - CSS framework
-- **Custom CSS** - Dark theme, animations, and layout
-
-### Blog & Content
-- **react-markdown 10.1.0** - Markdown renderer
-- **gray-matter 4.0.3** - Frontmatter parser
-- **remark-gfm 4.0.1** - GitHub Flavored Markdown support
-- **buffer 6.0.3** - Polyfill for browser compatibility
-
-### Deployment
-- **gh-pages 3.1.0** - GitHub Pages deployment utility
-
-## 📦 Installation
+## Development
 
 ```bash
-# Clone the repository
-git clone https://github.com/hbatta/hbatta.github.io.git
-cd hbatta.github.io
-
-# Install dependencies
 npm install
+npm start       # Dev server on http://localhost:3000
+npm run build   # Build production bundle to build/
+npm run preview # Preview production build
+npm run deploy  # Build and push build/ to gh-pages branch
 ```
 
-## 🏃 Development
-
-```bash
-# Start development server (http://localhost:3000)
-npm start
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-
-# Deploy to GitHub Pages
-npm run deploy
-```
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 src/
 ├── components/
-│   ├── ScrollPortfolio.jsx    # Main single-page scroll layout
-│   ├── ScrollIndicator.jsx    # Floating dot navigation
-│   ├── ScrollProgress.jsx     # Top progress bar
-│   ├── BlogList.jsx           # Blog listing page
-│   └── BlogPost.jsx           # Individual blog post
+│   ├── ScrollPortfolio.jsx    # Single-page scroll layout
+│   ├── ScrollIndicator.jsx    # Floating navigation dots & blog button
+│   ├── ScrollProgress.jsx     # Top scroll progress bar
+│   ├── BlogList.jsx           # Blog listing page (lazy)
+│   ├── BlogPost.jsx           # Individual blog post page (lazy)
+│   ├── Resume.jsx             # Printable resume page (lazy)
+│   └── Resume.css             # Resume & @media print styles
+├── data/
+│   └── profile.js             # Shared profile, skills, experience, and education data
 ├── posts/                     # Markdown blog posts
-│   ├── welcome-to-my-blog.md
-│   ├── migrating-to-vite.md
-│   └── coffee-and-code.md
 ├── utils/
-│   └── blogPosts.js           # Blog post loader
-├── images/                    # Static images
-├── App.js                     # Root component & routing
-├── App.css                    # Global styles & animations
-└── index.js                   # Entry point
+│   └── blogPosts.js           # Blog loader, frontmatter parser & local date formatter
+├── images/
+│   └── displayPicture.jpg     # Profile photo
+├── App.js                     # Root component, lazy routes, scroll-to-top & 404 fallback
+├── App.css                    # Global styles, dark theme & animations
+├── index.js                   # Entry point
+└── index.css                  # Base styles
 ```
 
-## 🎨 Key Features Explained
+## Adding Blog Posts
 
-### Single-Page Scroll Design
-The portfolio uses a modern single-page layout where users scroll through sections rather than navigating between pages. Smooth scroll behavior and section highlighting provide excellent UX.
-
-### Floating Navigation
-Instead of a traditional navbar, the site uses:
-- **Scroll Dots** - Fixed on the right side, highlight active section
-- **Blog Button** - Floating button in bottom-right corner
-- **Progress Bar** - Thin blue line at top showing scroll position
-
-### Blog System
-Markdown files in `src/posts/` with YAML frontmatter:
-```markdown
----
-title: "Post Title"
-date: "2025-01-01"
-description: "Brief description"
-slug: "url-slug"
----
-
-# Content here...
-```
-
-Posts are automatically loaded, sorted by date, and rendered with full markdown support including GFM (tables, strikethrough, task lists, etc.).
-
-### Animations
-- **Fade-in on load** - Sections and cards appear smoothly
-- **Floating profile image** - Subtle up/down animation
-- **Hover effects** - Cards lift and glow on hover
-- **Scroll progress** - Visual feedback of page position
-
-## 🚢 Deployment
-
-The site is deployed to GitHub Pages using the `gh-pages` package:
-
-```bash
-npm run deploy
-```
-
-This command:
-1. Builds the production bundle (`npm run build`)
-2. Pushes the `build/` folder to the `gh-pages` branch
-3. GitHub Pages automatically serves from that branch
-
-## 🔧 Configuration
-
-### HashRouter
-Uses HashRouter instead of BrowserRouter for GitHub Pages compatibility. URLs use hash fragments (`/#/blog`) which work with static hosting.
-
-### Vite Config
-Key settings in `vite.config.js`:
-- Base path: `/` (configurable for subdirectory deployment)
-- Build output: `build/`
-- JSX support for `.js` files
-- Buffer polyfill for gray-matter
-
-## 📝 Adding Blog Posts
-
-1. Create a new `.md` file in `src/posts/`
-2. Add frontmatter with title, date, description, and slug
-3. Write content in markdown
-4. Import in `src/utils/blogPosts.js`
-5. Add to `postFiles` object
-
-Posts automatically appear in the blog list, sorted by date.
-
-## 🎯 Performance
-
-- **Fast builds** - Vite provides ~10x faster builds than CRA
-- **Optimized bundle** - Code splitting and tree shaking
-- **Lazy loading** - Route-based code splitting with React.Suspense
-- **Small package size** - Only ~290 dependencies (vs 1,600+ with CRA)
-
-## 📄 License
-
-This is a personal portfolio website. Feel free to fork and adapt for your own use.
-
-## 🙏 Acknowledgments
-
-Built with modern web technologies and best practices for performance, accessibility, and user experience.
+1. Create a `.md` file in `src/posts/` with `title`, `date`, `description`, and `slug` frontmatter.
+2. Import it (`?raw`) and add it to `postFiles` in `src/utils/blogPosts.js`.

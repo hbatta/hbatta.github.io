@@ -1,9 +1,3 @@
-import { Buffer } from 'buffer';
-window.Buffer = Buffer;
-
-import matter from 'gray-matter';
-
-// Import markdown files directly
 import welcomePost from '../posts/welcome-to-my-blog.md?raw';
 import vitePost from '../posts/migrating-to-vite.md?raw';
 import coffeePost from '../posts/coffee-and-code.md?raw';
@@ -14,17 +8,41 @@ const postFiles = {
   'coffee-and-code': coffeePost,
 };
 
+const parseFrontmatter = (raw) => {
+  const normalized = raw.replace(/\r\n/g, '\n');
+  const match = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(normalized);
+  if (!match) {
+    return { data: {}, content: normalized };
+  }
+
+  const data = {};
+  for (const line of match[1].split('\n')) {
+    const colonIndex = line.indexOf(':');
+    if (colonIndex === -1) continue;
+    const key = line.slice(0, colonIndex).trim();
+    let value = line.slice(colonIndex + 1).trim();
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) {
+      value = value.slice(1, -1);
+    }
+    if (key) data[key] = value;
+  }
+
+  return { data, content: match[2].trimStart() };
+};
+
 export const getAllPosts = () => {
-  const posts = Object.entries(postFiles).map(([filename, content]) => {
-    const { data, content: markdown } = matter(content);
+  const posts = Object.entries(postFiles).map(([filename, raw]) => {
+    const { data, content } = parseFrontmatter(raw);
     return {
       ...data,
-      content: markdown,
+      content,
       slug: data.slug || filename,
     };
   });
 
-  // Sort by date, newest first
   return posts.sort((a, b) => new Date(b.date) - new Date(a.date));
 };
 
@@ -46,5 +64,5 @@ export const formatPostDate = (dateStr) => {
 
 export const getPostBySlug = (slug) => {
   const posts = getAllPosts();
-  return posts.find(post => post.slug === slug);
+  return posts.find((post) => post.slug === slug);
 };

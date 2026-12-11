@@ -1,19 +1,49 @@
-/* Dark mode overrides */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Dark mode theme */
 html {
   scroll-behavior: smooth;
 }
 
 body, html, #root {
-  background-color: #1a1a1a !important;
-  color: #e0e0e0 !important;
+  background-color: #1a1a1a;
+  color: #e0e0e0;
 }
 
-.container, main {
-  background-color: transparent !important;
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  color: #e0e0e0;
 }
 
-h1, h2, h3, h4, h5, h6, p, div, span {
-  color: #e0e0e0 !important;
+p, ul, ol {
+  margin-top: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.loading-fallback,
+.not-found-page {
+  padding-top: 60px;
+  padding-bottom: 60px;
+  text-align: center;
+}
+
+.not-found-page p {
+  margin-bottom: 24px;
+  color: #b8b8b8;
 }
 
 /* Only justify on larger screens */
@@ -24,8 +54,8 @@ h1, h2, h3, h4, h5, h6, p, div, span {
 }
 
 hr {
-  border-color: #444 !important;
-  opacity: 1 !important;
+  border-color: #444;
+  opacity: 1;
 }
 
 a {
@@ -36,6 +66,12 @@ a {
 a:hover {
   text-decoration: underline;
   color: #9fcdff;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #9fcdff;
+  outline-offset: 3px;
 }
 
 /* Experience and Education cards */
@@ -86,21 +122,21 @@ a:hover {
   font-size: 22px;
   margin-bottom: 0;
   font-weight: 700;
-  color: #e0e0e0 !important;
+  color: #e0e0e0;
   flex: 1;
   min-width: 200px;
 }
 
-.organization{
+.organization {
   font-style: italic;
   font-size: 18px;
   margin-bottom: 8px;
-  color: #6fb3ff !important;
+  color: #6fb3ff;
   transition: color 0.3s ease;
 }
 
 .organization:hover {
-  color: #9fcdff !important;
+  color: #9fcdff;
 }
 
 main {
@@ -109,41 +145,29 @@ main {
   width: 80%;
 }
 
-.date{
-  color: #a0a0a0 !important;
-  font-size: 14px !important;
+.date {
+  color: #a0a0a0;
+  font-size: 14px;
   font-style: italic;
-  margin-bottom: 0 !important;
+  margin-bottom: 0;
   white-space: nowrap;
   text-align: right;
 }
 
 .experience-card ul, .education-card ul {
   margin-top: 15px;
+  margin-bottom: 0;
   padding-left: 20px;
 }
 
 .experience-card li, .education-card li {
   margin-bottom: 10px;
   line-height: 1.7;
-  color: #b8b8b8 !important;
+  color: #b8b8b8;
 }
 
 .experience-card strong, .education-card strong {
-  color: #e0e0e0 !important;
-}
-
-.project {
-  font-size: 20px;
-  margin-bottom: 0px;
-  font-weight: bold;
-}
-
-
-.display-picture {
-    border-right: 2px solid #e0e0e0;
-    padding: 50px;
-    border-radius: 2005px;
+  color: #e0e0e0;
 }
 
 .home-grid {
@@ -186,10 +210,10 @@ main {
   width: 100%;
 }
 
-.home-content h3 {
-  font-size: 36px !important;
-  font-weight: 600 !important;
-  margin-bottom: 20px !important;
+.home-content h1 {
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 20px;
   letter-spacing: -0.5px;
   background: linear-gradient(135deg, #e0e0e0 0%, #6fb3ff 100%);
   -webkit-background-clip: text;
@@ -197,20 +221,21 @@ main {
   background-clip: text;
 }
 
-.home-content h5 {
-  font-size: 20px !important;
-  font-weight: 400 !important;
-  color: #a0a0a0 !important;
-  margin-bottom: 20px !important;
+.home-role {
+  font-size: 20px;
+  font-weight: 400;
+  color: #a0a0a0;
+  margin-bottom: 20px;
+  text-align: center;
 }
 
 .home-tagline {
-  font-size: 16px !important;
-  line-height: 1.6 !important;
-  color: #b8b8b8 !important;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #b8b8b8;
   max-width: 500px;
-  margin: 0 auto 30px auto !important;
-  text-align: center !important;
+  margin: 0 auto 30px auto;
+  text-align: center;
 }
 
 .home-links {
@@ -230,8 +255,8 @@ main {
   border: 1px solid rgba(111, 179, 255, 0.3);
   border-radius: 6px;
   transition: all 0.3s ease;
-  text-decoration: none !important;
-  color: #6fb3ff !important;
+  text-decoration: none;
+  color: #6fb3ff;
 }
 
 .home-links a:hover {
@@ -241,20 +266,15 @@ main {
   box-shadow: 0 4px 12px rgba(111, 179, 255, 0.3);
 }
 
-.home-links span {
-  color: #444;
-  display: none;
-}
-
 /* Scroll sections */
 .scroll-section {
   padding: 80px 0;
 }
 
-.scroll-section h1 {
-  font-size: 42px !important;
-  font-weight: 700 !important;
-  margin-bottom: 30px !important;
+.scroll-section h2 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 30px;
   background: linear-gradient(135deg, #e0e0e0 0%, #6fb3ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -262,14 +282,13 @@ main {
   text-align: center;
 }
 
-.scroll-section > .container > p {
-  text-align: center !important;
+.section-intro {
+  text-align: center;
   max-width: 800px;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  font-size: 17px !important;
-  line-height: 1.7 !important;
-  color: #b8b8b8 !important;
+  margin: 20px auto 40px auto;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #b8b8b8;
 }
 
 .hero-section {
@@ -318,25 +337,29 @@ main {
 }
 
 .blog-post-link {
-  text-decoration: none !important;
+  text-decoration: none;
   color: inherit;
 }
 
+.blog-post-link:hover {
+  text-decoration: none;
+}
+
 .blog-post-title {
-  color: #e0e0e0 !important;
+  color: #e0e0e0;
   font-size: 24px;
   margin-bottom: 10px;
 }
 
 .blog-post-date {
-  color: #a0a0a0 !important;
+  color: #a0a0a0;
   font-size: 14px;
   margin-bottom: 15px;
   font-style: italic;
 }
 
 .blog-post-description {
-  color: #e0e0e0 !important;
+  color: #e0e0e0;
   margin-bottom: 15px;
   line-height: 1.6;
 }
@@ -349,7 +372,7 @@ main {
 .blog-back-link {
   display: inline-block;
   margin-bottom: 30px;
-  color: #6fb3ff !important;
+  color: #6fb3ff;
   text-decoration: none;
 }
 
@@ -369,7 +392,7 @@ main {
 }
 
 .blog-post-meta {
-  color: #a0a0a0 !important;
+  color: #a0a0a0;
   font-style: italic;
   font-size: 14px;
 }
@@ -433,7 +456,7 @@ main {
 }
 
 .blog-post-content a {
-  color: #6fb3ff !important;
+  color: #6fb3ff;
   text-decoration: underline;
 }
 
@@ -442,36 +465,15 @@ main {
   padding-left: 20px;
   margin-left: 0;
   margin-bottom: 20px;
-  color: #a0a0a0 !important;
+  color: #a0a0a0;
   font-style: italic;
 }
 
-@media  only screen and  (max-width: 1000px) {
+@media only screen and (max-width: 1000px) {
   main {
-    margin: none;
+    margin: 0;
     max-width: none;
     width: 100%;
-  }
-
-  .home-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .home-image {
-    border-right: none;
-    padding: 20px;
-    border-radius: none;
-  }
-
-  td {
-    display: block;
-  }
-
-  .display-picture {
-    border-right: none;
-    padding: none;
-    border-radius: none;
   }
 }
 
@@ -479,6 +481,7 @@ main {
 @media (max-width: 768px) {
   main {
     width: 95%;
+    margin: 0 auto;
   }
 
   /* Home layout on mobile */
@@ -497,16 +500,16 @@ main {
     padding: 0 15px;
   }
 
-  .home-content h3 {
-    font-size: 28px !important;
+  .home-content h1 {
+    font-size: 28px;
   }
 
-  .home-content h5 {
-    font-size: 18px !important;
+  .home-role {
+    font-size: 18px;
   }
 
   .home-tagline {
-    font-size: 14px !important;
+    font-size: 14px;
     padding: 0 10px;
   }
 
@@ -520,8 +523,8 @@ main {
   }
 
   /* Section headings */
-  .scroll-section h1 {
-    font-size: 32px !important;
+  .scroll-section h2 {
+    font-size: 32px;
   }
 
   .scroll-section {
@@ -555,7 +558,7 @@ main {
 
   .date {
     text-align: left;
-    font-size: 13px !important;
+    font-size: 13px;
   }
 
   /* Blog */
@@ -564,7 +567,7 @@ main {
   }
 
   .blog-post-title {
-    font-size: 20px !important;
+    font-size: 20px;
   }
 }
 
@@ -619,7 +622,8 @@ main {
   transition: opacity 0.3s ease;
 }
 
-.scroll-dot:hover .scroll-dot-tooltip {
+.scroll-dot:hover .scroll-dot-tooltip,
+.scroll-dot:focus-visible .scroll-dot-tooltip {
   opacity: 1;
 }
 
@@ -636,8 +640,8 @@ main {
   background: rgba(111, 179, 255, 0.1);
   border: 2px solid rgba(111, 179, 255, 0.3);
   border-radius: 50px;
-  color: #6fb3ff !important;
-  text-decoration: none !important;
+  color: #6fb3ff;
+  text-decoration: none;
   font-weight: 500;
   transition: all 0.3s ease;
   backdrop-filter: blur(10px);
@@ -648,6 +652,7 @@ main {
   border-color: #6fb3ff;
   transform: translateY(-3px);
   box-shadow: 0 6px 20px rgba(111, 179, 255, 0.4);
+  text-decoration: none;
 }
 
 .floating-blog-btn svg {
@@ -739,8 +744,8 @@ main {
   background: rgba(111, 179, 255, 0.1);
   border: 1px solid rgba(111, 179, 255, 0.3);
   border-radius: 8px;
-  color: #6fb3ff !important;
-  text-decoration: none !important;
+  color: #6fb3ff;
+  text-decoration: none;
   font-size: 14px;
   margin-bottom: 20px;
   transition: all 0.3s ease;
@@ -750,6 +755,7 @@ main {
   background: rgba(111, 179, 255, 0.2);
   border-color: #6fb3ff;
   transform: translateX(-4px);
+  text-decoration: none;
 }
 
 /* Reduced motion for accessibility */

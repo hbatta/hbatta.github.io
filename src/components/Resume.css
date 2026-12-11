@@ -1,3 +1,8 @@
+.resume-page {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
 .resume-container {
   max-width: 850px;
   margin: 20px auto;
@@ -139,9 +144,39 @@
   font-size: 16px;
 }
 
+.btn {
+  display: inline-block;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+  color: #fff;
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+  background-color: #0b5ed7;
+  border-color: #0a58ca;
+}
+
 /* Print styles */
 @media print {
-  .resume-container {
+  .resume-page {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.resume-container {
     margin: 0;
     padding: 0.3in;
     max-width: 100%;

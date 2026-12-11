@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -8,6 +8,12 @@ import '../App.css';
 const BlogPost = () => {
   const { slug } = useParams();
   const post = getPostBySlug(slug);
+
+  useEffect(() => {
+    document.title = post
+      ? `${post.title} | Hari Narayana Batta`
+      : 'Post Not Found | Hari Narayana Batta';
+  }, [post]);
 
   if (!post) {
     return (
