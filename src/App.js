@@ -8,6 +8,7 @@ import "./App.css";
 import ScrollPortfolio from "./components/ScrollPortfolio";
 import BlogList from "./components/BlogList";
 import BlogPost from "./components/BlogPost";
+import Resume from "./components/Resume";
 import ScrollIndicator from "./components/ScrollIndicator";
 import ScrollProgress from "./components/ScrollProgress";
 
@@ -29,6 +30,9 @@ export default class App extends Component {
                 </Route>
                 <Route path="/blog/:slug">
                   <BlogPost />
+                </Route>
+                <Route exact path="/resume">
+                  <Resume />
                 </Route>
               </Switch>
             </Suspense>

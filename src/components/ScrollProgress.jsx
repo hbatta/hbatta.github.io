@@ -7,8 +7,12 @@ const ScrollProgress = () => {
     const updateScrollProgress = () => {
       const windowHeight = window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight - windowHeight;
+      if (documentHeight <= 0) {
+        setScrollProgress(0);
+        return;
+      }
       const scrolled = window.scrollY;
-      const progress = (scrolled / documentHeight) * 100;
+      const progress = Math.min(100, Math.max(0, (scrolled / documentHeight) * 100));
       setScrollProgress(progress);
     };
 

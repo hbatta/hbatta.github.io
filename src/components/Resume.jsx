@@ -1,10 +1,13 @@
 import React, { Component } from "react";
+import { Link } from "react-router-dom";
 import "./Resume.css";
 
 export default class Resume extends Component {
   render() {
     return (
-      <div className="resume-container">
+      <div className="container" style={{ marginTop: "40px", marginBottom: "40px" }}>
+        <Link to="/" className="back-home-link">← Back to Home</Link>
+        <div className="resume-container">
         <div className="resume-header">
           <h1>Hari Narayana Batta</h1>
           <p className="resume-contact">
@@ -150,13 +153,14 @@ export default class Resume extends Component {
                 <strong>Bachelor of Technology in Computer Science</strong>
                 <span className="resume-company"> - Anurag University</span>
               </div>
-              <div className="resume-date">2014 – 2018</div>
+              <div className="resume-date">2015 – 2019</div>
             </div>
           </div>
         </div>
 
         <div className="resume-print-button">
           <button onClick={() => window.print()} className="btn btn-primary">Download as PDF</button>
+        </div>
         </div>
       </div>
     );

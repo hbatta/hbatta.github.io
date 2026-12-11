@@ -2,7 +2,7 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { getPostBySlug } from '../utils/blogPosts';
+import { getPostBySlug, formatPostDate } from '../utils/blogPosts';
 import '../App.css';
 
 const BlogPost = () => {
@@ -31,11 +31,7 @@ const BlogPost = () => {
         <header className="blog-post-header">
           <h1>{post.title}</h1>
           <p className="blog-post-meta">
-            {new Date(post.date).toLocaleDateString('en-US', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric'
-            })}
+            {formatPostDate(post.date)}
           </p>
         </header>
 

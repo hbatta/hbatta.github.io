@@ -1,5 +1,5 @@
 {
-  "homepage": "http://hbatta.github.io",
+  "homepage": "https://hbatta.github.io",
   "name": "hbatta.github.io",
   "version": "0.1.0",
   "private": true,
@@ -24,12 +24,6 @@
     "start": "vite",
     "build": "vite build",
     "preview": "vite preview"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
   },
   "browserslist": {
     "production": [

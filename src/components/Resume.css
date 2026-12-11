@@ -247,7 +247,7 @@
   }
 
   /* Hide navigation and other non-resume elements */
-  nav, .navbar {
+  nav, .navbar, .back-home-link {
     display: none !important;
   }
 

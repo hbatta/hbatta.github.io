@@ -1,11 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { getAllPosts } from '../utils/blogPosts';
+import { getAllPosts, formatPostDate } from '../utils/blogPosts';
 import '../App.css';
 
 const BlogList = () => {
   const posts = getAllPosts();
-  console.log('BlogList - Posts loaded:', posts);
 
   return (
     <div className="container" style={{ marginTop: '40px', marginBottom: '40px' }}>
@@ -20,7 +19,7 @@ const BlogList = () => {
           <article key={post.slug} className="blog-post-card">
             <Link to={`/blog/${post.slug}`} className="blog-post-link">
               <h2 className="blog-post-title">{post.title}</h2>
-              <p className="blog-post-date">{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+              <p className="blog-post-date">{formatPostDate(post.date)}</p>
               <p className="blog-post-description">{post.description}</p>
               <span className="blog-read-more">Read more →</span>
             </Link>
